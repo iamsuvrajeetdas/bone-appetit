@@ -1,0 +1,95 @@
+{
+  "base": [
+    "Bone broth",
+    "Pork gelatin",
+    "Sea salt"
+  ],
+  "ingredientNotes": {
+    "Bone broth": "Mostly protein, with a short ingredient list",
+    "Pork gelatin": "Sets the broth into a firm chew",
+    "Sea salt": "A pinch, for taste",
+    "Peanut butter": "Adds a peanut butter taste",
+    "Pumpkin": "Adds a pumpkin taste"
+  },
+  "flavours": [
+    {
+      "id": "original",
+      "name": "Original",
+      "adds": null,
+      "note": "No added flavour.",
+      "image": "f1-original",
+      "nutrition": {
+        "protein": null,
+        "fat": null,
+        "fiber": null,
+        "moisture": null,
+        "kcal": null
+      },
+      "estimate": {
+        "protein": "63 to 73 g",
+        "fat": "very low",
+        "carbohydrate": "about 0 g",
+        "fibre": "0 g",
+        "moisture": "about 12%",
+        "ash": "about 2.4 g",
+        "calories": "about 220 to 255 kcal"
+      }
+    },
+    {
+      "id": "peanut",
+      "name": "Peanut butter",
+      "adds": "Peanut butter",
+      "image": "f2-peanut-butter",
+      "nutrition": {
+        "protein": null,
+        "fat": null,
+        "fiber": null,
+        "moisture": null,
+        "kcal": null
+      },
+      "estimate": {
+        "protein": "60 to 70 g",
+        "fat": "about 2 g",
+        "carbohydrate": "about 1 g",
+        "fibre": "about 0.2 g",
+        "moisture": "about 12%",
+        "ash": "about 2.4 g",
+        "calories": "about 230 to 265 kcal"
+      }
+    },
+    {
+      "id": "pumpkin",
+      "name": "Pumpkin",
+      "adds": "Pumpkin",
+      "image": "f3-pumpkin",
+      "nutrition": {
+        "protein": null,
+        "fat": null,
+        "fiber": null,
+        "moisture": null,
+        "kcal": null
+      },
+      "estimate": {
+        "protein": "59 to 69 g",
+        "fat": "very low",
+        "carbohydrate": "about 4 g",
+        "fibre": "not known yet",
+        "moisture": "about 12%",
+        "ash": "about 2.4 g",
+        "calories": "about 220 to 255 kcal"
+      }
+    }
+  ],
+  "chewWeightG": 85,
+  "nutritionStatus": "estimate",
+  "labBatch": "",
+  "labDate": "",
+  "ingredientDetail": {
+    "Bone broth": "Bones simmered in water. It gives the chew its meaty taste and adds protein.",
+    "Pork gelatin": "The protein that makes the chew firm. Gelatin sets as it cools, and once dried it turns into a hard chew.",
+    "Sea salt": "A pinch, for taste.",
+    "Peanut butter": "For taste. Made without xylitol, a sweetener that can poison dogs.",
+    "Pumpkin": "Dried pumpkin, for taste and colour.",
+    "Collagen peptides": "Collagen broken into small pieces that dissolve in water. It adds protein."
+  }
+}

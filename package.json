@@ -1,0 +1,18 @@
+{
+  "name": "bone-appetit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "setup:stripe": "node --env-file=.env.local scripts/setup-stripe.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stripe": "^23.3.0"
+  }
+}

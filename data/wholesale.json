@@ -1,0 +1,11 @@
+{
+  "basePackSize": 25,
+  "basePackPriceCents": 949900,
+  "minChews": 100,
+  "maxChews": 1000,
+  "tiers": [
+    { "min": 100, "discount": 5 },
+    { "min": 250, "discount": 10 },
+    { "min": 500, "discount": 15 }
+  ]
+}

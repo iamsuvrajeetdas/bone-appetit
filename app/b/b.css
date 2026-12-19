@@ -1,0 +1,457 @@
+/* Direction B, "Something they can eat". Scoped under .lb. */
+.lb {
+  --turmeric: #f2b12e;
+  --tint: #fcefc9;
+  --ink: #20150d;
+  --broth: #3b2414; /* the dark card: cooked-down broth, not grey-black */
+  --soft: #6e5a48;
+  --chilli: #c8361d;
+  --leaf: #2f5d3a;
+  font-family: var(--lb-sans), system-ui, sans-serif;
+  background: #fff;
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.lb h1, .lb h2, .lb h3 { font-family: var(--lb-serif), Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+.lb h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.05; margin: 0 0 28px; }
+.lb a { color: inherit; }
+.lb :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.lb .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.lb-pill { display: inline-block; background: var(--ink); color: #fff !important; text-decoration: none; font-weight: 600; border-radius: 999px; padding: 10px 20px; }
+.lb-pill:hover { background: #000; }
+.lb-pill-big { padding: 16px 30px; font-size: 1.05rem; }
+
+/* Hero: turmeric field, huge serif, rotating object */
+.lb-nav { display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(16px, 3vw, 40px); max-width: 1440px; margin: 0 auto; }
+
+/* Two columns on desktop: story on the left, checkout pinned on the right the whole way down. */
+.lb-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-template-areas: "hero aside" "what aside" "main aside";
+  gap: 28px 36px; align-items: start; max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px);
+}
+.lb-hero { grid-area: hero; background: var(--turmeric); border-radius: 28px; padding: clamp(28px, 4vw, 56px); }
+.lb-aside { grid-area: aside; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; background: #fff; border: 1.5px solid #ecdfc4; border-radius: 24px; box-shadow: 0 18px 40px -24px rgba(59, 36, 20, 0.45); }
+.lb-main { grid-area: main; min-width: 0; }
+.lb-mark { font-family: var(--lb-serif), serif; font-size: 1.6rem; text-decoration: none; }
+.lb-nav div { display: flex; align-items: center; gap: 20px; font-weight: 600; }
+.lb-nav div > a:first-child { text-decoration: none; }
+.lb-hero h1 { font-size: clamp(2.8rem, 6.2vw, 6rem); line-height: 0.95; margin: 0 0 24px; max-width: 12ch; }
+.lb-rot { display: block; overflow: hidden; height: 1.02em; }
+.lb-rot-word { display: block; color: var(--broth); animation: lb-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes lb-up { from { transform: translateY(100%); opacity: 0; } }
+.lb-sub { font-size: clamp(1.1rem, 1.8vw, 1.35rem); max-width: 36ch; margin: 0 0 28px; }
+.lb-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.lb-film { border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 9; width: 100%; }
+.lb-film .media { height: 100%; }
+
+/* hey, I'm bone appétit */
+.lb-hey { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; margin: 0; background: var(--broth); color: #f8ecd6; border-radius: 28px; overflow: hidden; }
+.lb-hey-text { padding: clamp(28px, 5vw, 64px); }
+.lb-hey h2 { color: var(--turmeric); }
+.lb-hey ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.lb-hey li { padding-left: 34px; position: relative; font-size: 1.08rem; }
+.lb-hey li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 18px; height: 8px; border-radius: 4px; background: var(--turmeric); }
+.lb-hey-film .media { height: 100%; min-height: 360px; }
+
+/* Sections */
+.lb-section { padding: 88px 0 0; }
+
+.lb-flavours { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.lb-flavours article { background: var(--tint); border-radius: 24px; overflow: hidden; padding-bottom: 22px; }
+.lb-flavours .media { aspect-ratio: 1; }
+.lb-flavours h3 { font-size: 1.8rem; margin: 18px 22px 8px; }
+.lb-flavours ol { margin: 0 22px; padding-left: 1.2em; }
+.lb-flavours li { padding: 3px 0; }
+.lb-note { margin: 6px 22px 0; color: var(--soft); }
+.lb-flavours table { width: calc(100% - 44px); margin: 16px 22px 0; border-collapse: collapse; font-size: 0.92rem; }
+.lb-flavours caption { text-align: left; font-weight: 700; padding-bottom: 4px; }
+.lb-flavours th, .lb-flavours td { text-align: left; padding: 5px 0; border-top: 1px solid #ead9b0; font-weight: 400; }
+.lb-flavours td { text-align: right; font-weight: 600; }
+.lb-gap { color: var(--chilli); }
+
+/* Buy */
+
+.lb-wholesale { margin: 88px 0 0; background: var(--tint); border-radius: 28px; padding: clamp(32px, 5vw, 64px); text-align: center; }
+.lb-wholesale h2 { margin-bottom: 10px; }
+.lb-wholesale p { color: var(--soft); margin: 0 auto 24px; max-width: 44ch; }
+.lb-foot { max-width: 1440px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 40px clamp(16px, 4vw, 48px); color: var(--soft); }
+.lb-foot p { margin: 0; }
+
+/* Subscription is the hero option: selected by default, bigger, with the saving spelled out. One-time is a quiet text option. */
+
+/* Icons */
+.icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; }
+.lb-hey li { display: flex; gap: 12px; align-items: flex-start; padding-left: 0 !important; }
+.lb-hey li::before { content: none !important; }
+.lb-hey li .icon { color: var(--turmeric); width: 1.4em; height: 1.4em; margin-top: 0.05em; }
+.lb-ws-icon { width: 44px; height: 44px; margin-bottom: 8px; }
+
+/* Ingredients follow the flavour picked: the base three, plus what this flavour adds, highlighted. */
+
+/* Nav: four links on desktop, one Shop pill on phones */
+.lb-nav { gap: 24px; }
+.lb-nav-links { display: flex; gap: 26px; font-weight: 600; margin-left: auto; }
+.lb-nav-links a { text-decoration: none; }
+.lb-nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1023px) { .lb-nav .lb-nav-links { display: none; } .lb-nav-shop { margin-left: auto; } }
+.lb-foot { border-top: 1px solid #ecdfc4; margin-top: 72px; }
+.lb-foot div { display: flex; gap: 20px; flex-wrap: wrap; }
+.lb-foot a { text-decoration: none; }
+html:has(.lb), body:has(.lb) { background: #fff; }
+
+/* Hero: what it is first, the rotating line second */
+.lb-hero h1 { margin: 0 0 12px; }
+.lb-chew { font-family: var(--lb-serif), serif; font-size: clamp(1.3rem, 2.2vw, 1.8rem); line-height: 1.2; margin: 0 0 18px; }
+
+/* Buy box fits a 900px-tall screen: no inner scroll, button always on screen */
+.lb-aside { max-height: none; overflow: visible; }
+@media (min-width: 1024px) {
+}
+@media (min-width: 1024px) and (max-height: 1000px) {
+}
+
+/* Photos that haven't arrived yet */
+.lb .media-empty { background: #efe6d6; color: #8a7a66; }
+
+/* Nutrition */
+.lb-soon { margin: 14px 22px 0; font-weight: 700; color: var(--soft); }
+
+/* Sample reviews */
+.lb-sample-note { color: var(--soft); margin: -16px 0 20px; font-size: 0.92rem; }
+.lb-reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.lb-reviews figure { margin: 0; background: var(--tint); border-radius: 22px; padding: 22px; }
+.lb-sample { display: inline-block; background: #fff; border: 1.5px dashed var(--soft); color: var(--soft); font-size: 0.75rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; }
+.lb-reviews blockquote { margin: 12px 0 0; font-family: var(--lb-serif), serif; font-size: 1.2rem; line-height: 1.35; }
+
+/* FAQ */
+.lb-faq { border-top: 1.5px solid #ecdfc4; }
+.lb-faq details { border-bottom: 1.5px solid #ecdfc4; }
+.lb-faq summary { cursor: pointer; padding: 18px 0; font-weight: 700; font-size: 1.08rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.lb-faq summary::-webkit-details-marker { display: none; }
+.lb-faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; }
+.lb-faq details[open] summary::after { content: "\2212"; }
+.lb-faq p { margin: 0 0 18px; color: var(--soft); max-width: 62ch; }
+
+/* Wholesale page, same look as home */
+.lw { max-width: 1100px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
+.lw-hero { display: grid; grid-template-columns: 1fr; gap: 24px; background: var(--turmeric); border-radius: 28px; padding: clamp(28px, 5vw, 64px); }
+.lw-hero:has(.lw-hero-photo) { grid-template-columns: 1.1fr 1fr; align-items: center; }
+.lw-hero h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1; margin: 0 0 16px; max-width: 14ch; }
+.lw-hero p { font-size: 1.15rem; max-width: 46ch; margin: 0 0 24px; }
+.lw-hero-photo .media { aspect-ratio: 4 / 3; border-radius: 22px; }
+.lw-section { padding-top: 72px; }
+.lw-who { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.lw-who div { display: flex; gap: 12px; align-items: center; background: var(--tint); border-radius: 20px; padding: 20px; font-family: var(--lb-serif), serif; font-size: 1.2rem; }
+.lw-who .icon { width: 1.5em; height: 1.5em; }
+.lb .bulk-card { background: #fff; border: 1.5px solid #ecdfc4; border-radius: 24px; padding: clamp(20px, 4vw, 36px); box-shadow: 0 18px 40px -24px rgba(59, 36, 20, 0.45); }
+.lb .bulk-card h2 { margin: 0 0 12px; }
+.lb .slider { accent-color: var(--ink); height: 44px; margin: 0; }
+.lb .ticks { margin: 0 0 12px; height: 46px; color: var(--soft); }
+.lb .ticks .on b { color: var(--leaf); }
+.lb .readout { font-size: 1.1rem; }
+.lb .saving { color: var(--leaf); }
+.lb .nudge { background: var(--tint); border-left: 4px solid var(--turmeric); border-radius: 0 10px 10px 0; }
+.lb .field { font-weight: 600; }
+.lb .field input, .lb .field select, .lb .field textarea { font: inherit; font-weight: 400; border: 1.5px solid #d9c9a6; border-radius: 12px; padding: 10px 12px; background: #fff; color: var(--ink); }
+.lb .btn { background: var(--ink); border: 0; color: #fff; border-radius: 999px; padding: 14px 26px; font-weight: 700; font-size: 1.02rem; cursor: pointer; }
+.lb .btn:hover { background: #000; }
+.lb .note { color: var(--soft); }
+.lb .note a { color: var(--ink); }
+.lw-enquiry .enquiry { margin: 8px 0 16px; }
+.lw-enquiry .sent { background: var(--tint); border-radius: 16px; padding: 16px 20px; font-weight: 600; }
+@media (max-width: 760px) {
+  .lw-hero:has(.lw-hero-photo) { grid-template-columns: 1fr; }
+  .lb .enquiry { grid-template-columns: 1fr; }
+  .lb .ticks { font-size: 0.75rem; }
+  .lb .ticks b { display: none; } /* too narrow for "% off" under each mark; the readout says the discount */
+  .lb .ticks { height: 24px; }
+}
+
+/* Scrolling band under the nav: what the chew is, on a loop */
+.lb-band { overflow: hidden; background: var(--broth); color: #f8ecd6; border-block: 2px solid var(--ink); }
+.lb-band-track { display: flex; width: max-content; animation: lb-band 32s linear infinite; }
+.lb-band ul { display: flex; list-style: none; margin: 0; padding: 10px 0; }
+.lb-band li { display: flex; align-items: center; gap: 10px; padding: 0 28px; font-weight: 700; white-space: nowrap; font-size: 0.95rem; }
+.lb-band li .icon { color: var(--turmeric); }
+.lb-band:hover .lb-band-track { animation-play-state: paused; }
+@keyframes lb-band { to { transform: translateX(-50%); } }
+
+/* Buy box */
+.lb-buy-title { font-size: 1.7rem !important; margin: 0 0 10px !important; }
+.lb .buybox-side { padding: 16px 20px 18px; }
+.lb .bb-photo { position: relative; margin: 0; }
+.lb .bb-photo .media { aspect-ratio: 16 / 10; }
+.lb .bb-photo figcaption { position: absolute; inset: auto 0 0 0; padding: 40px 10px 10px; background: linear-gradient(transparent, rgba(32, 21, 13, 0.82)); }
+.lb .bb-callouts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.lb .bb-callouts li { background: rgba(255, 255, 255, 0.94); border-radius: 10px; padding: 5px 9px; display: grid; line-height: 1.2; }
+.lb .bb-callouts b { font-size: 0.82rem; }
+.lb .bb-callouts span { font-size: 0.72rem; color: var(--soft); }
+.lb .bb-callouts li.add { background: var(--turmeric); }
+.lb .bb-callouts li.add span { color: var(--ink); }
+.lb .bb-group { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
+.lb .bb-legend { font-weight: 700; margin: 0 0 6px; font-size: 0.95rem; display: flex; justify-content: space-between; gap: 8px; }
+.lb .bb-legend a { font-weight: 600; font-size: 0.82rem; }
+.lb .bb-dogs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lb .bb-dogs button { font-weight: 600; font-size: 0.88rem; min-height: 44px; }
+.lb .bb-dog-line { margin: -4px 0 12px; font-size: 0.85rem; color: var(--soft); }
+.lb .bb-flavours, .lb .bb-packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lb .buybox-form button[type="button"] { font: inherit; color: inherit; cursor: pointer; background: #fff; border: 1.5px solid #e8dcc4; border-radius: 14px; padding: 10px 8px; position: relative; }
+.lb .buybox-form button[type="button"]:hover { border-color: var(--ink); }
+.lb .buybox-form button[aria-checked="true"] { background: var(--tint); border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink) inset; }
+.lb .bb-flavours button { font-weight: 600; font-size: 0.95rem; line-height: 1.2; }
+.lb .bb-packs button { display: grid; justify-items: center; gap: 1px; padding-top: 14px; }
+.lb .bb-size { font-weight: 700; font-size: 0.95rem; }
+.lb .bb-price { font-family: var(--lb-serif), serif; font-size: 1rem; line-height: 1.2; }
+.lb .bb-best { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--chilli); color: #fff; font-size: 0.66rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.lb .bb-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lb .bb-toggle button { font-weight: 700; text-align: center; }
+.lb .bb-save { display: inline-block; background: var(--leaf); color: #fff; font-size: 0.7rem; padding: 1px 7px; border-radius: 999px; margin-left: 4px; vertical-align: 1px; }
+.lb .bb-plan-line { display: flex; gap: 8px; align-items: center; margin: 8px 0 0; font-size: 0.85rem; color: var(--leaf); font-weight: 600; }
+.lb .bb-ing-line { margin: 8px 0 0; font-size: 0.85rem; color: var(--soft); }
+.lb .bb-submit { width: 100%; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-weight: 700; font-size: 1.08rem; padding: 15px; cursor: pointer; box-shadow: 0 10px 22px -12px rgba(32, 21, 13, 0.7); }
+.lb .bb-submit:hover { background: #000; }
+.lb .bb-ship { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 10px 0 2px; font-size: 0.85rem; font-weight: 600; }
+.lb .bb-fine { text-align: center; color: var(--soft); font-size: 0.78rem; margin: 6px 0 0; line-height: 1.4; }
+.lb .bb-fine .icon { width: 1em; height: 1em; }
+@media (min-width: 1024px) and (max-height: 960px) {
+  .lb .bb-photo .media { aspect-ratio: 5 / 2; }
+}
+
+/* What is it? */
+.lb-what { grid-area: what; }
+.lb-what h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 8px; }
+.lb-what-lead { font-size: 1.15rem; margin: 0 0 18px; max-width: 52ch; }
+.lb-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.lb-steps li { display: flex; gap: 10px; align-items: flex-start; background: var(--tint); border-radius: 18px; padding: 14px; font-size: 0.95rem; line-height: 1.4; }
+.lb-steps .icon { width: 1.5em; height: 1.5em; color: var(--broth); }
+.lb-section-lead { color: var(--soft); margin: -18px 0 22px; max-width: 56ch; }
+
+/* Why not a toy, rope or stick? */
+.lb-why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.lb-why article { background: #f6f1e7; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.lb-why article.ok { background: var(--turmeric); }
+.lb-why .media { aspect-ratio: 4 / 3; }
+.lb-why article > div { padding: 12px 14px 16px; }
+.lb-why h3 { font-size: 1.25rem; margin: 2px 0 6px; }
+.lb-why p { margin: 0; font-size: 0.92rem; line-height: 1.45; }
+.lb-verdict { font-weight: 700; font-size: 0.78rem !important; color: var(--chilli); }
+.lb-why .ok .lb-verdict { color: var(--leaf); }
+
+/* Flavour cards: ingredient chips with what each one does */
+.lb-ings { list-style: none; margin: 0 18px; padding: 0; display: grid; gap: 6px; }
+.lb-ings li { background: #fff; border-radius: 12px; padding: 7px 11px; font-size: 0.88rem; line-height: 1.35; color: var(--soft); }
+.lb-ings li b { display: block; color: var(--ink); }
+.lb-ings li.add { background: var(--turmeric); color: var(--ink); }
+.lb-flavours h3 { margin: 14px 18px 10px !important; }
+
+/* FAQ in two groups */
+.lb-faq { border-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; align-items: start; }
+.lb-faq h3 { font-size: 1.3rem; margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1.5px solid #ecdfc4; }
+.lb-faq details[open] { background: transparent; }
+
+/* Recent purchase popup */
+.lb .toast { left: 16px; bottom: 16px; max-width: 330px; align-items: center; gap: 12px; background: #fff; border: 0; border-radius: 16px; padding: 10px 12px; box-shadow: 0 14px 34px -12px rgba(32, 21, 13, 0.45); }
+.lb .toast-img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; flex: none; }
+.lb .toast p { display: grid; line-height: 1.3; }
+.lb .toast strong { font-size: 0.9rem; }
+.lb .toast-what { font-size: 0.88rem; }
+.lb .toast-time { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--soft); }
+.lb .toast-dot { width: 7px; height: 7px; margin: 0; background: #2f8f2f; }
+
+/* Phones: swipe rows instead of stacked walls, compact type */
+@media (max-width: 860px) {
+  .lb-steps, .lb-hey { grid-template-columns: 1fr; }
+  .lb-why, .lb-flavours { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 0 16px 8px; scrollbar-width: none; }
+  .lb-why::-webkit-scrollbar, .lb-flavours::-webkit-scrollbar { display: none; }
+  .lb-why article, .lb-flavours article { flex: 0 0 78%; scroll-snap-align: start; }
+  .lb-faq { grid-template-columns: 1fr; }
+  .lb .toast { left: 12px; right: 12px; bottom: 78px; max-width: none; }
+  .lb h2 { font-size: 1.9rem; margin-bottom: 20px; }
+  .lb-section { padding-top: 56px; }
+}
+
+.lb .bulk-card .enquiry { margin: 6px 0 4px; }
+.lb .bulk-total { background: var(--tint); border-radius: 16px; padding: 14px 16px; display: grid; gap: 2px; }
+.lb .bulk-total p { margin: 0; }
+.lb .bulk-price { font-family: var(--lb-serif), serif; font-size: 2rem; line-height: 1.1; }
+.lb .btn-link { background: none; border: 0; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px; justify-self: center; }
+.lb .bulk-card { display: grid; gap: 12px; }
+.lb .bulk-card .btn { width: 100%; }
+.lb .form-error { color: var(--chilli); font-weight: 700; margin: 0; }
+.lw-made { color: var(--soft); text-align: center; margin: 40px 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-rot-word { animation: none; }
+  .lb-band-track { animation: none; }
+}
+@media (max-width: 1023px) {
+  .lb-layout { grid-template-columns: 1fr; grid-template-areas: "hero" "aside" "what" "main"; }
+  .lb-aside { position: static; max-height: none; overflow: visible; }
+}
+@media (min-width: 1024px) {
+  .lb-nav-shop { display: none; }
+}
+.lb-cta .lb-pill { display: none; } /* the buy box sits right next to (desktop) or right under (phone) the hero */
+@media (max-width: 860px) {
+  .lb-section { padding-top: 64px; }
+  .lb-nav div > a:first-child { display: none; }
+}
+
+/* Desktop: the pinned panel keeps its checkout button in view even on short screens. */
+@media (min-width: 1024px) {
+}
+
+.lb-est { margin: 14px 0 0; font-size: 0.88rem; color: var(--soft); }
+.lb-gap { color: var(--chilli); }
+.lb-chew .lb-rot { display: inline-block; vertical-align: bottom; height: 1.25em; line-height: 1.25; }
+.lb-band { margin-bottom: 24px; }
+
+/* Hero photo: right of the text on desktop, under the H1 on phones */
+.lb-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 28px; align-content: start; }
+.lb-hero > * { grid-column: 1; }
+.lb-hero > .lb-hero-photo { grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 100%; height: auto; border-radius: 22px; }
+@media (max-width: 1023px) {
+  .lb-hero { grid-template-columns: 1fr; padding: 24px 20px; }
+  .lb-hero > .lb-hero-photo { grid-column: 1; grid-row: 2; margin: 0 0 16px; max-height: 200px; object-fit: cover; }
+  .lb-hero h1 { font-size: clamp(2.3rem, 11vw, 3rem); }
+  .lb-sub { display: none; }
+  .lb .bb-photo .media { aspect-ratio: 5 / 2; }
+}
+
+/* Phone bar: what's picked, one Buy button; shows once the buy box has scrolled away */
+.lb .bb-bar { display: none; }
+@media (max-width: 1023px) {
+  .lb .bb-bar {
+    display: flex; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    padding: 8px 8px 8px 20px; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--ink); color: #fff; border-radius: 999px; font-weight: 600; font-size: 0.92rem;
+    box-shadow: 0 18px 40px -12px rgba(32, 21, 13, 0.6);
+  }
+  .lb .bb-bar button { border: 0; border-radius: 999px; background: var(--turmeric); color: var(--ink); font: inherit; font-size: 1.05rem; font-weight: 800; padding: 0 30px; min-height: 52px; cursor: pointer; flex: none; }
+  .lb-foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+/* Small print lines and links */
+.lb-small { font-size: 0.85rem; color: var(--soft); margin: 14px 0 0; }
+.lb-small a { color: var(--ink); }
+
+/* What's in it: flavour tabs, one row per ingredient */
+.lb-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.lb-tabs button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #e8dcc4; background: #fff; color: var(--ink); cursor: pointer; }
+.lb-tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.lb-in-it { background: var(--tint); border-radius: 24px; padding: clamp(18px, 3vw, 32px); }
+.lb-in-it dl { margin: 0; }
+.lb-in-it dl > div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ead9b0; }
+.lb-in-it dt { font-weight: 700; }
+.lb-in-it dd { margin: 0; }
+.lb-not, .lb-allergy { margin: 14px 0 0; }
+@media (max-width: 640px) { .lb-in-it dl > div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Inside one chew: photo with four facts */
+.lb-one { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.lb-one .media { aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; }
+.lb-one ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.lb-one li { display: flex; gap: 12px; align-items: flex-start; font-size: 1.05rem; }
+.lb-one .icon { width: 1.5em; height: 1.5em; color: var(--broth); }
+@media (max-width: 860px) { .lb-one { grid-template-columns: 1fr; } }
+
+/* Fresh: numbered, because it is a sequence */
+
+.lb-maker { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+.lb-maker .media { aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; }
+
+/* Footer links: 44px tap targets */
+.lb-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Recent-purchase popup: at the top on phones, off on very small screens */
+@media (max-width: 860px) { .lb .toast { top: 12px; bottom: auto; } }
+@media (max-width: 399px) { .lb .toast { display: none; } }
+.lb-foot nav { display: flex; gap: 4px 20px; flex-wrap: wrap; }
+.lb-foot nav a { text-decoration: none; }
+.lb-policy { padding-top: 24px; min-height: 40vh; }
+.lb-policy h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 20px; }
+.lb-policy p { max-width: 66ch; }
+
+/* Buy box choices: one size for all pickers (the shared button rule resets font, so these need its specificity) */
+.lb .buybox-form .bb-dogs button, .lb .buybox-form .bb-flavours button { font-size: 0.9rem; line-height: 1.2; min-height: 44px; }
+@media (max-width: 1023px) {
+  .lb .buybox-form button[type="button"] { padding: 8px 6px; }
+  .lb .buybox-form .bb-toggle button { font-size: 0.95rem; }
+  .lb .bb-photo .media { aspect-ratio: 3 / 1; }
+  .lb .bb-group { margin-bottom: 10px; }
+  .lb .bb-price { font-size: 0.92rem; }
+}
+
+/* Small label on the turmeric card: ink, for 4.5:1 contrast */
+.lb-why .ok .lb-verdict { color: var(--ink); }
+
+/* Inside one chew: photo and facts, then the numbers for the picked flavour */
+.lb-one-box { background: var(--tint); border-radius: 24px; padding: clamp(18px, 3vw, 32px); }
+.lb-one-box h3 { font-size: 1.35rem; margin: 24px 0 8px; }
+.lb-numbers { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 24px; }
+.lb-numbers div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #ead9b0; }
+.lb-numbers dt { font-weight: 600; }
+.lb-numbers dd { margin: 0; text-align: right; }
+
+/* ---------- Phone pass: shorter page, one-row tabs, no text under 12px, 44px tap areas ---------- */
+@media (max-width: 1023px) {
+  .lb-section { padding-top: 48px; }
+  .lb h2 { font-size: 1.75rem; margin-bottom: 16px; }
+  .lb-section-lead { margin: -8px 0 16px; font-size: 1rem; }
+  .lb-wholesale { margin-top: 48px; }
+
+  /* Flavour tabs: three equal buttons on one row */
+  .lb-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .lb-tabs button { padding: 0 6px; font-size: 0.9rem; }
+
+  /* Shorter photos and clips */
+  .lb-hey-film .media { min-height: 0; aspect-ratio: 16 / 10; }
+  .lb-hey-text { padding: 24px 20px; }
+  .lb-hey li { font-size: 1rem; }
+  .lb-flavours .media { aspect-ratio: 4 / 3; }
+  .lb-why .media { aspect-ratio: 16 / 10; }
+  .lb-one { gap: 16px; }
+  .lb-one li { font-size: 0.98rem; }
+  .lb-one-box h3 { font-size: 1.2rem; margin-top: 18px; }
+  .lb-in-it dl > div { padding: 10px 0; }
+
+  /* Buy box photo labels: names only on phones (the full lines are in "What's in it") */
+  .lb .bb-callouts span { display: none; }
+  .lb .bb-callouts b { font-size: 0.8rem; }
+  .lb .bb-callouts li { padding: 4px 9px; }
+  .lb .bb-photo figcaption { padding-top: 24px; }
+
+  /* Nothing under 12px */
+  .lb .bb-best { font-size: 0.75rem; }
+  .lb .bb-save { font-size: 0.75rem; }
+
+  /* Small inline links get a 44px-tall tap area without moving the text */
+  .lb .bb-legend a, .lb-small a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  .lb .bb-legend { flex-wrap: wrap; align-items: baseline; }
+}
+@media (max-width: 400px) {
+  .lb-layout { padding: 0 12px; }
+  .lb .buybox-side { padding: 14px 14px 16px; }
+  .lb .bb-size { font-size: 0.85rem; }
+  .lb .bb-price { font-size: 0.95rem; }
+  .lb .bb-packs, .lb .bb-flavours, .lb .bb-dogs { gap: 6px; }
+}
+
+/* Wholesale: "pay now" text button gets a 44px tap height */
+.lb .btn-link { min-height: 44px; }
+
+/* Heat, What we don't claim, Sources (moved from the old Science page) */
+.lb-prose { max-width: 66ch; margin: 0; }
+.lb-sources { padding-left: 1.4em; display: grid; gap: 4px; margin: 0; max-width: 66ch; }
+.lb-sources a { color: var(--ink); display: block; padding: 10px 0; }
+
+/* "How to give it, and how it keeps": three compact icon rows */
+.lb-care { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; max-width: 66ch; }
+.lb-care li { display: flex; gap: 12px; align-items: flex-start; }
+.lb-care .icon { flex: none; width: 24px; height: 24px; margin-top: 2px; }
+.lb-care p { margin: 0; line-height: 1.45; }
+.lb-care a { color: var(--ink); }
+@media (max-width: 1023px) { .lb-care p { font-size: 0.95rem; } }

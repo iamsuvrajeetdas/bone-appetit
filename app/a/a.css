@@ -1,0 +1,131 @@
+/* Direction A, "The batch". Scoped under .la so it can sit beside the other looks. */
+.la {
+  --paper: #fbfaf7;
+  --ink: #22201c;
+  --soft: #6b645b;
+  --broth: #d98e1f;
+  --marrow: #9e2a1b;
+  --sage: #dce3d3;
+  --line: #e4dfd6;
+  --save: #2f6b2f;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.la h1, .la h2, .la h3 { font-family: inherit; letter-spacing: -0.02em; font-stretch: 85%; }
+.la h1 { font-size: clamp(2.4rem, 4.6vw, 3.6rem); font-weight: 800; line-height: 0.98; margin: 0 0 18px; }
+.la h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 750; line-height: 1.02; margin: 0 0 14px; max-width: 18ch; }
+.la a { color: inherit; }
+.la :focus-visible { outline: 3px solid var(--broth); outline-offset: 2px; }
+
+.la-nav { display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(16px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+.la-mark { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.03em; text-decoration: none; font-stretch: 80%; }
+.la-nav div { display: flex; gap: 22px; font-weight: 600; }
+.la-nav div a { text-decoration: none; }
+
+/* Product hero */
+.la-pdp { padding: clamp(16px, 3vw, 40px) clamp(16px, 4vw, 48px) 56px; }
+.la .buybox { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 64px); max-width: 1240px; margin: 0 auto; align-items: start; }
+.la .buybox-photo { position: sticky; top: 16px; border-radius: 20px; overflow: hidden; aspect-ratio: 1; background: var(--sage); }
+.la .buybox-photo .media { height: 100%; }
+.la-kind { margin: 8px 0 6px; color: var(--marrow); font-weight: 700; }
+.la-pitch { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 8px; }
+.la-pitch li { padding-left: 26px; position: relative; color: var(--soft); }
+.la-pitch li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 14px; height: 6px; border-radius: 3px; background: var(--broth); }
+
+.la .bb-group { border: 0; padding: 0; margin: 0 0 20px; }
+.la .bb-group legend { font-weight: 700; margin-bottom: 8px; }
+.la .bb-flavours, .la .bb-packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.la .bb-plans { display: grid; gap: 8px; }
+.la .buybox-form button[type="button"] {
+  font: inherit; color: inherit; text-align: left; cursor: pointer; background: #fff;
+  border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px;
+}
+.la .buybox-form button[type="button"]:hover { border-color: var(--ink); }
+.la .buybox-form button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.la .bb-flavours button { text-align: center; font-weight: 600; }
+.la .bb-packs button { display: grid; }
+.la .bb-size { font-weight: 700; }
+.la .bb-plans button { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+.la .bb-plan-name { font-weight: 700; }
+.la .bb-plan-price { font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.la .bb-plan-note { grid-column: 1 / -1; color: var(--soft); font-size: 0.88rem; }
+.la .bb-save { background: var(--save); color: #fff; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+.la .bb-submit, .la-btn {
+  display: inline-block; width: 100%; border: 0; border-radius: 999px; background: var(--marrow); color: #fff;
+  font: inherit; font-weight: 700; font-size: 1.05rem; padding: 17px 24px; cursor: pointer; text-align: center; text-decoration: none;
+}
+.la .bb-submit:hover, .la-btn:hover { background: #7f1f13; }
+.la .bb-fine { color: var(--soft); font-size: 0.88rem; text-align: center; margin: 10px 0 0; }
+
+/* Strip */
+.la-strip { display: flex; justify-content: center; gap: clamp(20px, 6vw, 88px); flex-wrap: wrap; background: var(--sage); padding: 22px 24px; }
+.la-strip p { margin: 0; font-weight: 600; }
+.la-strip strong { font-size: 1.4rem; margin-right: 4px; }
+
+/* Sections */
+.la-section { max-width: 1240px; margin: 0 auto; padding: 88px clamp(16px, 4vw, 48px) 0; }
+.la-lead { color: var(--soft); font-size: 1.1rem; max-width: 56ch; margin: 0 0 32px; }
+.la-small { color: var(--soft); font-size: 0.92rem; margin-top: 16px; }
+.la-others { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.la-others figure { margin: 0; }
+.la-others .media { aspect-ratio: 4 / 3; border-radius: 16px; margin-bottom: 12px; }
+.la-others figcaption { color: var(--soft); max-width: 36ch; }
+.la-others strong { color: var(--ink); }
+
+/* Label: printed pet-food label on sage */
+.la-label { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: start; max-width: 1240px; margin: 88px auto 0; padding: 0 clamp(16px, 4vw, 48px); }
+.la-label-photo .media { aspect-ratio: 4 / 5; border-radius: 20px; }
+.la .tabs { display: flex; gap: 6px; border: 0; margin-bottom: 14px; }
+.la .tabs button { font: inherit; font-weight: 600; border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; background: #fff; color: var(--ink); cursor: pointer; }
+.la .tabs button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.la .flabel-card { background: #fff; border: 2px solid var(--ink); border-radius: 4px; padding: 18px 20px; }
+.la .flabel-card h3 { font-size: 1.7rem; font-weight: 800; border-bottom: 10px solid var(--ink); padding-bottom: 6px; margin: 0 0 6px; }
+.la .flabel-sub { font-weight: 800; border-bottom: 1px solid var(--ink); margin: 14px 0 0; padding-bottom: 4px; }
+.la .ingredients { margin: 0; padding-left: 1.3em; }
+.la .ingredients li { border-bottom: 1px solid var(--line); padding: 8px 0; font-weight: 600; }
+.la .tag { font-size: 0.75rem; color: var(--soft); border: 1px solid currentColor; padding: 1px 7px; border-radius: 999px; margin-left: 8px; }
+.la .tag-this { color: var(--marrow); }
+.la .flabel-note { color: var(--soft); margin: 8px 0 0; }
+.la .analysis { width: 100%; border-collapse: collapse; }
+.la .analysis th, .la .analysis td { text-align: left; padding: 7px 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+.la .analysis td { text-align: right; font-weight: 700; }
+.la .gap { color: var(--marrow); }
+
+.la-compare { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+.la-compare th, .la-compare td { text-align: left; padding: 16px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.la-compare thead th { font-weight: 800; }
+.la-compare td:last-child { font-weight: 700; }
+.la-compare tbody th { font-weight: 600; color: var(--soft); }
+
+/* Never run out */
+.la-repeat { position: relative; margin: 96px clamp(16px, 4vw, 48px) 0; border-radius: 24px; overflow: hidden; min-height: 520px; display: flex; align-items: flex-end; }
+.la-repeat > .media { position: absolute; inset: 0; }
+.la-repeat-box { position: relative; background: var(--paper); border-radius: 18px; padding: 26px; margin: 24px; max-width: 420px; }
+.la-repeat-box p { color: var(--soft); margin: 0 0 18px; }
+
+.la-wholesale { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; max-width: 1240px; margin: 0 auto; padding: 88px clamp(16px, 4vw, 48px); }
+.la-wholesale p { color: var(--soft); margin: 0; }
+.la-btn { width: auto; }
+.la-btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.la-btn-ghost:hover { background: var(--ink); color: var(--paper); }
+.la-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 28px clamp(16px, 4vw, 48px); border-top: 1px solid var(--line); color: var(--soft); }
+.la-foot p { margin: 0; }
+
+@media (max-width: 860px) {
+  .la .buybox, .la-label { grid-template-columns: 1fr; }
+  .la .buybox-photo { position: static; aspect-ratio: 4 / 3; }
+  .la-others { grid-template-columns: 1fr; }
+  .la-section { padding-top: 64px; }
+  .la-label { margin-top: 64px; }
+  .la-compare { font-size: 0.92rem; }
+  .la-compare th, .la-compare td { padding: 12px 6px; }
+}
+
+.la .bb-sub { display: grid !important; gap: 6px; }
+.la .bb-sub-top { display: flex; justify-content: space-between; gap: 10px; }
+.la .bb-sub-tag { color: var(--save); font-weight: 700; font-size: 0.9rem; }
+.la .bb-perks { display: grid; gap: 2px; color: var(--soft); font-size: 0.88rem; }
+.la .buybox-form .bb-once { border: 0 !important; background: transparent !important; text-align: center; text-decoration: underline; color: var(--soft); box-shadow: none !important; }
