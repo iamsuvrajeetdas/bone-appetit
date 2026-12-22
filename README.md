@@ -2,6 +2,17 @@
 
 Plan and copy: `../docs/designs/bone-appetit-landing.md`.
 
+## How it works
+
+```mermaid
+flowchart TD
+  V[Visitor picks a flavour and pack] --> C[Stripe Checkout, test mode]
+  C --> W[Webhook confirms the payment]
+  C --> T[Thank-you page with upsell or subscription]
+  T --> P[Customer portal: change or cancel]
+  B[Wholesale page slider] --> C
+```
+
 ## Run it
 
 1. `npm install`
